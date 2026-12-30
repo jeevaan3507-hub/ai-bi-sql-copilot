@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Seed warehouse
+        run: python -m src.seed_data
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run SQL evaluation benchmark
+        run: python -m evals.run_eval

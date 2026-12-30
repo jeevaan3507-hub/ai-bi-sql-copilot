@@ -1,0 +1,22 @@
+[
+  {"id": "Q01", "question": "Why did West region gross margin drop in Q3?", "expected_intent": "west_q3_margin_drop", "min_rows": 4},
+  {"id": "Q02", "question": "Compare discount and gross margin by region", "expected_intent": "regional_margin_discount", "min_rows": 4},
+  {"id": "Q03", "question": "Show net revenue by region", "expected_intent": "revenue_by_region", "min_rows": 4},
+  {"id": "Q04", "question": "What is our monthly revenue trend?", "expected_intent": "monthly_revenue_trend", "min_rows": 12},
+  {"id": "Q05", "question": "Show quarterly revenue trend", "expected_intent": "quarterly_revenue_trend", "min_rows": 6},
+  {"id": "Q06", "question": "What are the top products by revenue?", "expected_intent": "top_products", "min_rows": 5},
+  {"id": "Q07", "question": "Break down revenue by product category", "expected_intent": "revenue_by_category", "min_rows": 3},
+  {"id": "Q08", "question": "What are the main churn reasons and lost MRR?", "expected_intent": "churn_by_reason", "min_rows": 3},
+  {"id": "Q09", "question": "Show churn rate by region", "expected_intent": "churn_by_region", "min_rows": 4},
+  {"id": "Q10", "question": "Show churn rate by customer segment", "expected_intent": "churn_by_segment", "min_rows": 3},
+  {"id": "Q11", "question": "What is active MRR by plan tier?", "expected_intent": "mrr_by_tier", "min_rows": 3},
+  {"id": "Q12", "question": "Show active MRR by region", "expected_intent": "mrr_by_region", "min_rows": 4},
+  {"id": "Q13", "question": "Compare revenue by segment", "expected_intent": "revenue_by_segment", "min_rows": 3},
+  {"id": "Q14", "question": "Compare acquisition channels by revenue", "expected_intent": "revenue_by_channel", "min_rows": 4},
+  {"id": "Q15", "question": "Break down revenue by industry", "expected_intent": "revenue_by_industry", "min_rows": 4},
+  {"id": "Q16", "question": "Who are our top 10 customers?", "expected_intent": "top_customers", "min_rows": 10},
+  {"id": "Q17", "question": "Show Gen AI add-on adoption over quarters", "expected_intent": "genai_adoption", "min_rows": 4},
+  {"id": "Q18", "question": "Flag orders with high discount outliers", "expected_intent": "high_discount_orders", "min_rows": 5},
+  {"id": "Q19", "question": "Show year over year revenue comparison", "expected_intent": "yoy_comparison", "min_rows": 2},
+  {"id": "Q20", "question": "Give me an executive KPI overview", "expected_intent": "executive_kpis", "min_rows": 1}
+]
