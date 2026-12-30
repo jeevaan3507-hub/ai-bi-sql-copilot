@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI BI & SQL Copilot — Executive Dashboard</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --accent:#38bdf8; --warn:#f59e0b; --text:#f1f5f9; --muted:#94a3b8; }
+  * { box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); padding:24px; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  p.sub { margin:0 0 24px; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:24px; }
+  .card { background:var(--card); border-radius:12px; padding:18px; border:1px solid #334155; }
+  .kpi-label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:0.05em; }
+  .kpi-val { font-size:26px; font-weight:700; margin-top:6px; color:var(--accent); }
+  .panels { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; margin-bottom:20px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:10px; }
+  th,td { padding:8px 10px; border-bottom:1px solid #334155; text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+  .bar-bg { background:#0f172a; border-radius:6px; height:12px; overflow:hidden; margin-top:4px; }
+  .bar { background:var(--accent); height:100%; border-radius:6px; }
+  .bar.warn { background:var(--warn); }
+  .row { margin-bottom:10px; font-size:13px; }
+  .row-head { display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI BI &amp; Text-to-SQL Copilot — Executive Snapshot</h1>
+  <p class="sub">Interactive static dashboard generated from the verified synthetic SQLite star-schema warehouse (2,600 orders, 420 customers).</p>
+  <div class="grid" id="kpis"></div>
+  <div class="panels">
+    <div class="card"><h3>Revenue by Region</h3><div id="reg-bars"></div></div>
+    <div class="card"><h3>West Region Margin vs Discount</h3><table id="west-tbl"><thead><tr><th>Quarter</th><th>Margin %</th><th>Avg Disc %</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="card"><h3>Lost MRR by Churn Reason</h3><div id="churn-bars"></div></div>
+</div>
+<script>
+const DATA = {"kpi": {"rev": 3524615.75, "gp": 2212134.75, "margin": 62.76, "orders": 2600}, "regions": [{"region_name": "East", "revenue": 1005721.08, "profit": 632277.08, "margin_pct": 62.87, "avg_disc_pct": 6.87, "cap_pct": 9.0}, {"region_name": "North", "revenue": 953164.91, "profit": 579303.91, "margin_pct": 60.78, "avg_disc_pct": 6.9, "cap_pct": 8.0}, {"region_name": "South", "revenue": 847843.76, "profit": 527529.76, "margin_pct": 62.22, "avg_disc_pct": 7.02, "cap_pct": 10.0}, {"region_name": "West", "revenue": 717886.0, "profit": 473024.0, "margin_pct": 65.89, "avg_disc_pct": 9.29, "cap_pct": 14.0}], "west_qtr": [{"quarter": "2025-Q1", "revenue": 41133.64, "margin_pct": 69.86, "avg_disc_pct": 6.23}, {"quarter": "2025-Q2", "revenue": 49319.45, "margin_pct": 70.79, "avg_disc_pct": 6.43}, {"quarter": "2025-Q3", "revenue": 85147.83, "margin_pct": 68.13, "avg_disc_pct": 6.37}, {"quarter": "2025-Q4", "revenue": 94732.06, "margin_pct": 70.19, "avg_disc_pct": 7.17}, {"quarter": "2026-Q1", "revenue": 94070.39, "margin_pct": 67.98, "avg_disc_pct": 6.24}, {"quarter": "2026-Q2", "revenue": 125946.02, "margin_pct": 69.41, "avg_disc_pct": 6.78}, {"quarter": "2026-Q3", "revenue": 100858.78, "margin_pct": 60.73, "avg_disc_pct": 24.25}, {"quarter": "2026-Q4", "revenue": 126677.83, "margin_pct": 57.04, "avg_disc_pct": 7.57}], "churn": [{"reason": "Price Sensitivity", "accounts": 31, "lost_mrr": 17180.0}, {"reason": "Feature Gap", "accounts": 20, "lost_mrr": 9327.0}, {"reason": "Switched Competitor", "accounts": 15, "lost_mrr": 6802.0}, {"reason": "Low Adoption", "accounts": 12, "lost_mrr": 4368.0}, {"reason": "Budget Cut", "accounts": 13, "lost_mrr": 3699.0}]};
+const fmt = n => Number(n).toLocaleString('en-US', {maximumFractionDigits:2});
+document.getElementById('kpis').innerHTML = [
+  ['Net Revenue', '$' + fmt(DATA.kpi.rev)],
+  ['Gross Profit', '$' + fmt(DATA.kpi.gp)],
+  ['Gross Margin', DATA.kpi.margin + '%'],
+  ['Total Orders', fmt(DATA.kpi.orders)]
+].map(([k,v]) => `<div class="card"><div class="kpi-label">${k}</div><div class="kpi-val">${v}</div></div>`).join('');
+
+const maxRev = Math.max(...DATA.regions.map(r => r.revenue));
+document.getElementById('reg-bars').innerHTML = DATA.regions.map(r =>
+  `<div class="row"><div class="row-head"><span>${r.region_name} (${r.margin_pct}% GM)</span><span>$${fmt(r.revenue)}</span></div>` +
+  `<div class="bar-bg"><div class="bar ${r.avg_disc_pct > r.cap_pct ? 'warn' : ''}" style="width:${100*r.revenue/maxRev}%"></div></div></div>`
+).join('');
+
+document.querySelector('#west-tbl tbody').innerHTML = DATA.west_qtr.map(q =>
+  `<tr><td>${q.quarter}</td><td>${q.margin_pct}%</td><td style="color:${q.quarter==='2026-Q3'?'#f59e0b':'inherit'}">${q.avg_disc_pct}%</td></tr>`
+).join('');
+
+const maxMrr = Math.max(...DATA.churn.map(c => c.lost_mrr));
+document.getElementById('churn-bars').innerHTML = DATA.churn.map(c =>
+  `<div class="row"><div class="row-head"><span>${c.reason} (${c.accounts} accts)</span><span>$${fmt(c.lost_mrr)}/mo</span></div>` +
+  `<div class="bar-bg"><div class="bar warn" style="width:${100*c.lost_mrr/maxMrr}%"></div></div></div>`
+).join('');
+</script>
+</body>
+</html>

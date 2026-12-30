@@ -1,0 +1,30 @@
+// Power BI DAX Measures for AI BI Star-Schema Warehouse
+
+Total Net Revenue = SUM(fct_orders[net_revenue])
+
+Total Gross Profit = SUM(fct_orders[gross_profit])
+
+Total Orders = DISTINCTCOUNT(fct_orders[order_id])
+
+Gross Margin % =
+DIVIDE([Total Gross Profit], [Total Net Revenue], 0)
+
+Avg Discount % =
+AVERAGE(fct_orders[discount_pct])
+
+Discount Cap Variance (pp) =
+([Avg Discount %] - AVERAGE(dim_regions[target_discount_cap])) * 100
+
+Active MRR =
+CALCULATE(SUM(fct_subscriptions[mrr]), fct_subscriptions[status] = "Active")
+
+Active ARR = [Active MRR] * 12
+
+Churned Accounts =
+CALCULATE(COUNTROWS(fct_subscriptions), fct_subscriptions[status] = "Churned")
+
+Logo Churn Rate % =
+DIVIDE([Churned Accounts], COUNTROWS(fct_subscriptions), 0)
+
+Avg Order Value =
+DIVIDE([Total Net Revenue], [Total Orders], 0)
